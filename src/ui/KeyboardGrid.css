@@ -1,0 +1,208 @@
+.keyboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Base key style */
+.key {
+    border-radius: 8px;
+    border: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 1px 3px 6px rgba(0,0,0,0.3), inset 0px 2px 3px rgba(255,255,255,0.5);
+    transition: transform 0.05s, box-shadow 0.05s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+}
+
+.key:active {
+    transform: translateY(2px) scale(0.96);
+    box-shadow: 0px 1px 1px rgba(0,0,0,0.5), inset 0px 3px 6px rgba(0,0,0,0.4);
+    filter: brightness(0.85);
+}
+
+/* Modifiers */
+.top-left-mods, .top-right-mods {
+    display: flex;
+    gap: 10px;
+}
+
+.modifier {
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.shift { background: #d0c8b0; color: #5a5030; }
+.alpha { background: #d0aaa0; color: #5a3030; }
+.setup { background: #555; color: #fff; border-radius: 12px; width: 44px; height: 24px; font-size: 10px; }
+.on { background: #555; color: #fff; border-radius: 12px; width: 44px; height: 24px; font-size: 10px; }
+
+/* D-PAD */
+.dpad-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.dpad {
+    display: grid;
+    grid-template-columns: 24px 24px 24px;
+    grid-template-rows: 24px 24px 24px;
+    grid-template-areas:
+        ". up ."
+        "left center right"
+        ". down .";
+    gap: 0;
+    background: #3a4046;
+    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    box-shadow: 
+        3px 3px 6px rgba(0,0,0,0.3), 
+        inset 1px 1px 2px rgba(255,255,255,0.2);
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #5a6066;
+}
+
+.dpad .key {
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+.dpad .key:active {
+    background: rgba(0,0,0,0.35);
+    transform: none;
+    box-shadow: inset 0px 4px 8px rgba(0,0,0,0.5);
+}
+
+.dpad-up { grid-area: up; }
+.dpad-left { grid-area: left; }
+.dpad-right { grid-area: right; }
+.dpad-down { grid-area: down; }
+.dpad-center {
+    grid-area: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+    font-size: 8px;
+    font-weight: bold;
+    font-family: sans-serif;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+}
+
+/* Row 2: Shortcuts */
+.shortcut-row {
+    padding: 0 5px;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.shortcut {
+    width: 44px;
+    height: 28px;
+    border-radius: 14px;
+    background: #444;
+    color: #fff;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin: 0 4px;
+}
+.solve { background: #6a7491; }
+
+/* Financial Modes & Math */
+.fin, .math, .func {
+    width: 46px;
+    height: 26px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 2px;
+}
+
+.fin-green { background: #2f564f; color: #fff; }
+.math { background: #222; color: #fff; }
+.func { background: #222; color: #fff; }
+
+.key-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin: 0 2px;
+}
+.key-container .key {
+    margin: 0;
+}
+.label-red {
+    color: #c94f4f;
+    font-size: 8px;
+    font-weight: 700;
+    position: absolute;
+    top: -12px;
+    right: 5px;
+}
+
+/* Numpad Block */
+.numpad-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 12px 10px;
+    margin-top: 15px;
+    flex-grow: 1;
+}
+
+.num {
+    background: #dedede;
+    color: #333;
+    font-size: 20px;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+.op {
+    background: #a0a0a0;
+    color: #222;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.exe {
+    background: #4a6fa5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.error {
+    background: #b6616a;
+    color: white;
+}
